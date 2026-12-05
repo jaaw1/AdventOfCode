@@ -33,8 +33,15 @@ for x in range(len(uniques)):
 
 print(finals)
 
+# Reverse sort list of key-value pairs to get the most common ones at start of the list
 finals.sort(reverse=True, key=lambda x: x[1])
+
+
 print(finals)
 
-print(finals[0][0]*finals[1][0]*finals[2][0])
+print("1st part: ",finals[0][0]*finals[1][0]*finals[2][0])
+
+# Sort list of key-value pairs to get the least common ones at start of the list
+finals.sort(reverse=False, key=lambda x: x[1])
+print("2nd part: ", finals[0][0]*finals[1][0]*finals[2][0])
 
