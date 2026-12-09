@@ -6,6 +6,7 @@ B = 'vbgyor'
 C = 'vvvvvv'
 D = 'obyrooorvy'
 original_pattern = ['r', 'o', 'y', 'g', 'b', 'v']
+prioritized_pattern = ['r', 'v', 'b', 'g', 'y', 'o']
 
 
 def count_all_but_one(route, x):
@@ -16,6 +17,30 @@ def count_all_but_one(route, x):
 def count_all_of_first_one(route, x):
     amount = route.count(x)
     return amount * 6
+
+
+def switch(left):
+    pattern = ['r', 'v', 'b', 'g', 'y', 'o']
+
+    total = 0
+    disc = 0
+    for i in range(len(left)):
+        print("left", left[i])
+        distance = 6
+
+        for j in range(len(pattern)):
+            print(pattern[j])
+            if pattern[j] == left[i]:
+                total += (distance - disc)
+                print("pattern", pattern[j], "-", distance - j )
+                print("items to end of list: ", j+1)
+                for x in range(j+1):
+                    pattern.pop(0)
+                    disc += 1
+                    JATKA TÄSTÄ
+                break
+
+    return total
 
 
 def longest_switch(pattern, left, x):
@@ -33,7 +58,7 @@ def longest_switch(pattern, left, x):
         else:
             b += 1
             print("b: ", b)
-            JATKA TÄTÄ
+            #JATKA TÄTÄ
 
     return longest
 
@@ -147,5 +172,33 @@ def count_all_the_switches(left, pattern):
             print("DISTANCE: ", distance)
             break
 
-count_all_the_switches(left, original_pattern)
+#count_all_the_switches(left, original_pattern)
 
+
+def get_unique_letters(route):
+    unique = list(set(route))
+    return unique
+
+
+
+def the_count(route):
+    get_all_the_letters(route)
+
+def organize_uniques(uniques, pattern):
+    organized = []
+
+    for item in pattern:
+        if item in uniques:
+            organized.append(item)
+
+    return organized
+
+
+def count_switch_distances(o, pattern):
+    pass
+
+print(data)
+u = (get_unique_letters(data))
+o = (organize_uniques(u, prioritized_pattern))
+print(o)
+print(switch(o))
