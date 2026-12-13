@@ -1,0 +1,56 @@
+with open('2026_day03_data.txt', 'r') as f:
+    Lines = [line.strip() for line in f]
+
+with open('2026_day03_test.txt', 'r') as f:
+    Test_lines = [line.strip() for line in f]
+
+
+#for line in Lines:
+#    print(line[0])
+
+print(len(Lines), len(Lines[0]))
+
+"""HUOM! 
+Voiko tämän rekursion rakentaa niin, että palautuu koordinaatit kaikista neliöistä?
+VOI! : List of lists
+Mutta myös: lue alla!!!!!
+
+
+MUTTA TÄRKEIN:
+Alku niin, että iteroidaan alaspäin. Jokainen # ei triggeröi, vaan täytyy olla vähitään kaksi samassa sarakkeessa.
+- Testiin pelkästään mitat näiden kahden välimatkan mukaisesti, koska sivut ovat yhtä pitkiä
+- esim: jos ero 2 ruutua, testaa onko molempien oikealla puolella 2 ruudun päässä # 
+"""
+
+def test_down(forest, tree_x, tree_y):
+    squares = []
+    for y in range(tree_y, len(forest)):
+        if forest[y, tree_x] == '#':
+            square = test_left(forest, x, rgafrgargr tee tää toisin)
+
+
+def test_right(forest, tree_x, tree_y):
+    squares = []
+    for x in range(tree_x, len(forest)):
+        if forest[tree_y][x] == '#':
+            square = test_down(forest, x, tree_y)
+
+
+def test_if_square(forest, tree_x):
+    squares = []
+    for y in range(len(forest[tree_x])):
+        if forest[y][0] == '#':
+            square = test_right(forest)
+
+
+
+
+def test_test(forest):
+    for i in range(len(forest[0])):
+        print(i, forest[i][0])
+
+test_if_square(Lines, 1, 2)
+
+test_test(Test_lines)
+
+
