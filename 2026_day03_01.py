@@ -20,6 +20,13 @@ MUTTA TÄRKEIN:
 Alku niin, että iteroidaan alaspäin. Jokainen # ei triggeröi, vaan täytyy olla vähitään kaksi samassa sarakkeessa.
 - Testiin pelkästään mitat näiden kahden välimatkan mukaisesti, koska sivut ovat yhtä pitkiä
 - esim: jos ero 2 ruutua, testaa onko molempien oikealla puolella 2 ruudun päässä # 
+
+IDEA:
+1. listaa sarakkeen kaikki # (lista indexeistä)
+2. iteroi jokainen #-pari siinä sarakkeessa ja testaa onko niiden välimatkan päässä kummankin kohdalla oikealla puolen #
+3. Jos totta SQUARES += 1
+
+
 """
 
 def test_down(forest, tree_x, tree_y):
