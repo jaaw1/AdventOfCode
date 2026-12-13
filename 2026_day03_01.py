@@ -62,19 +62,21 @@ test_if_square(Lines, 1, 2)
 test_test(Test_lines)
 """
 
-MUUTEN HYV* mutt X ja Y nyt väärin tsekkaan tulos!...
+#MUUTEN HYV* mutt X ja Y nyt väärin tsekkaan tulos!...
 def count_squares(forest):
     counter = 0
     print(range(len(forest[0]) -1))
     print(range(len(forest) - 1))
-    for x in range(len(forest)):
+    for y in range(len(forest[0])):
         column = []
-        for y in range(len(forest[0])):
+        for x in range(len(forest)):
             print(x, y, forest[x][y])
             if forest[x][y] == '#':
                 column.append(y)
 
         if len(column) > 1:
+            print(column)
+            input(check the logic...)
             first = column[0]
             for i in range(1, len(column)):
                 side = column[i] - first
@@ -84,7 +86,7 @@ def count_squares(forest):
                         if forest[second + side] == '#':
                             counter += 1
                 first = column[i]
-
+        print(column)
     print(counter)
 
 count_squares(Test_lines)
