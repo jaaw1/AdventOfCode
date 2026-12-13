@@ -29,6 +29,7 @@ IDEA:
 
 """
 
+"""
 def test_down(forest, tree_x, tree_y):
     squares = []
     for y in range(tree_y, len(forest)):
@@ -59,5 +60,5 @@ def test_test(forest):
 test_if_square(Lines, 1, 2)
 
 test_test(Test_lines)
-
+"""
 
