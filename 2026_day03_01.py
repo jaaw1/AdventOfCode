@@ -106,28 +106,37 @@ def new_count(forest):
         for y in range(len(forest)):
             if forest[y][x] == '#':
                 column.append(y)
-                print(y, x, forest[y][x])
-
+                #print(y, x, forest[y][x])
+        #print("X: ", x, column)
         if len(column) > 1:
             print(column)
 
-            for i in range(len(column)):
+            for i in range(len(column) -1):
                 first = column[i]
-                print("first", first, "x: ", x)
-                for j in range(i, len(column)):
+                #print("first", first, "x: ", x)
+                for j in range(i+1, len(column)):
                     second = column[j]
-                    side_length = column[j] - first
-                    if x + side_length < len(forest[0]):
-                        if forest[first][x + side_length] == '#':
-                            if forest[second][x + side_length] == '#':
-                                count +1
+                    #print("second: ", second, column[j], column)
+                    side_length = second - first
+                    #print("side: ", side_length, "x: ", x)
+                    #input()
+                    print(x + side_length, " < ", len(forest[0]))
+                    print("LINE 125", "i", i, "j", j, "x", x, "y", y, len(forest[0]), x + side_length <= len(forest[0]))
+                    if x + side_length <= len(forest[0]):
+                        print("LINE 126", x + side_length, x, side_length, first, len(forest[0]))
+                        if forest[x + side_length][first] == '#':
+                            if forest[x + side_length][second] == '#':
+                                count += 1
                             else:
-                                print("forest[second][x + side_length]", forest[second][x + side_length])
+                                print(" LINE 130 forest[second][x + side_length]", forest[second][x + side_length])
+                                #input()
                         else:
-                            print("forest[first][x + side_length]", forest[first][x + side_length])
+                            print("LINE 133 forest[first][x + side_length]", forest[first][x + side_length])
+                            #input()
                     else:
-                        print("x + side_length < len(forest[0])", x + side_length < len(forest[0]))
+                        print("LINE 136x + side_length < len(forest[0])", x + side_length <= len(forest[0]))
                         print("side_length: ", side_length, "x", x, "len(forest[0]", len(forest[0]))
+                        #input()
 
     print("COUNT: ", count)
 
