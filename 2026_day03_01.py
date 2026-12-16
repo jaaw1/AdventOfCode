@@ -68,6 +68,11 @@ def count_squares(forest):
     #print(range(len(forest[0]) -1))
     #print(range(len(forest) - 1))
     for y in range(len(forest[0])):
+        print(forest[0][y])
+
+    input()
+
+    for y in range(len(forest[0])):
         column = []
         for x in range(len(forest)):
             #print(x, y, forest[x][y])
@@ -100,30 +105,24 @@ def count_squares(forest):
 
 def new_count(forest):
     count = 0
-
     for x in range(len(forest[0])):
         column = []
         for y in range(len(forest)):
             if forest[y][x] == '#':
                 column.append(y)
-                #print(y, x, forest[y][x])
-        #print("X: ", x, column)
+
         if len(column) > 1:
-            print(column)
+            print(column, "column ", x + 1)
 
             for i in range(len(column) -1):
                 first = column[i]
-                #print("first", first, "x: ", x)
+
                 for j in range(i+1, len(column)):
                     second = column[j]
-                    #print("second: ", second, column[j], column)
                     side_length = second - first
-                    #print("side: ", side_length, "x: ", x)
-                    #input()
-                    print(x + side_length, " < ", len(forest[0]))
-                    print("LINE 125", "i", i, "j", j, "x", x, "y", y, len(forest[0]), x + side_length <= len(forest[0]))
+
                     if x + side_length <= len(forest[0]):
-                        print("LINE 126", x + side_length, x, side_length, first, len(forest[0]))
+
                         if forest[x + side_length][first] == '#':
                             if forest[x + side_length][second] == '#':
                                 count += 1
@@ -138,7 +137,7 @@ def new_count(forest):
                         print("side_length: ", side_length, "x", x, "len(forest[0]", len(forest[0]))
                         #input()
 
-    print("COUNT: ", count)
+        print("COUNT: ", count)
 
 
 new_count(Test_lines)
